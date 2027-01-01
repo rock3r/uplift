@@ -355,6 +355,8 @@ class MainActivity : AppCompatActivity() {
 
             doOnEnd {
                 rootContainer.isEnabled = true
+                if (panelHeader.windowToken == null) return@doOnEnd
+
                 Tooltip.Builder(this@MainActivity)
                     .anchor(panelHeader, yoff = -panelHeader.height / 2)
                     .text(R.string.onboarding_tooltip)
